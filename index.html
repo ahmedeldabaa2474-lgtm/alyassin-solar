@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Responsive -->
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <meta name="theme-color" content="#050806">
+
+    <title>الياسين للطاقة الشمسية</title>
+
+    <!-- Arabic Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================================
+         LOADING SCREEN
+    ====================================================== -->
+
+    <div id="loadingScreen" class="loading-screen">
+
+        <div class="loading-logo">
+            <div class="sun-icon">
+                ☀
+            </div>
+
+            <h1>الياسين</h1>
+            <span>للطاقة الشمسية</span>
+        </div>
+
+        <div class="loader-container">
+            <div id="loaderBar" class="loader-bar"></div>
+        </div>
+
+        <p id="loadingText">جاري تجهيز الإعلان...</p>
+
+    </div>
+
+
+    <!-- =====================================================
+         START SCREEN
+    ====================================================== -->
+
+    <section id="startScreen" class="start-screen hidden">
+
+        <div class="start-overlay"></div>
+
+        <div class="start-content">
+
+            <div class="brand-small">
+                الياسين للطاقة الشمسية
+            </div>
+
+            <div class="start-sun">
+                ☀
+            </div>
+
+            <h1>
+                طاقة من الشمس
+            </h1>
+
+            <p>
+                قوة لمستقبل الزراعة
+            </p>
+
+            <button id="startButton" class="start-button">
+                <span>▶</span>
+                تشغيل الإعلان
+            </button>
+
+            <div class="start-info">
+                <span>40 ثانية</span>
+                <span>•</span>
+                <span>سينمائي</span>
+                <span>•</span>
+                <span>9:16</span>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =====================================================
+         AD CONTAINER
+    ====================================================== -->
+
+    <main id="adContainer" class="ad-container hidden">
+
+        <!-- Cinematic black bars -->
+        <div class="cinematic-top"></div>
+        <div class="cinematic-bottom"></div>
+
+
+        <!-- =================================================
+             SCENE BACKGROUND
+        ================================================== -->
+
+        <div id="sceneBackground" class="scene-background">
+
+            <img id="sceneImage"
+                 src=""
+                 alt="الياسين للطاقة الشمسية">
+
+            <div class="image-overlay"></div>
+
+            <div class="cinematic-gradient"></div>
+
+            <div class="light-rays"></div>
+
+        </div>
+
+
+        <!-- =================================================
+             GOLDEN LIGHT SWEEP
+        ================================================== -->
+
+        <div id="lightSweep" class="light-sweep"></div>
+
+
+        <!-- =================================================
+             BRAND LOGO
+        ================================================== -->
+
+        <div id="brandLogo" class="brand-logo">
+
+            <div class="logo-symbol">
+                ☀
+            </div>
+
+            <div class="logo-text">
+                <strong>الياسين</strong>
+                <span>للطاقة الشمسية</span>
+            </div>
+
+        </div>
+
+
+        <!-- =================================================
+             SCENE CONTENT
+        ================================================== -->
+
+        <section id="sceneContent" class="scene-content">
+
+            <div id="sceneKicker" class="scene-kicker"></div>
+
+            <h1 id="sceneTitle" class="scene-title"></h1>
+
+            <p id="sceneSubtitle" class="scene-subtitle"></p>
+
+            <div id="sceneKeywords" class="scene-keywords"></div>
+
+        </section>
+
+
+        <!-- =================================================
+             FINAL CTA
+        ================================================== -->
+
+        <section id="finalCTA" class="final-cta">
+
+            <div class="final-logo">
+
+                <div class="final-sun">
+                    ☀
+                </div>
+
+                <h1>الياسين</h1>
+                <p>للطاقة الشمسية</p>
+
+            </div>
+
+            <div class="final-slogan">
+                نحوّل الشمس إلى طاقة،
+                <br>
+                والطاقة إلى إنتاج.
+            </div>
+
+            <div class="contact-card">
+
+                <div class="contact-title">
+                    تواصل معنا الآن
+                </div>
+
+                <div class="whatsapp-number">
+                    واتساب: 01055264143
+                </div>
+
+                <div class="location">
+                    شمال سيناء – مصر
+                </div>
+
+                <a id="whatsappButton"
+                   class="whatsapp-button"
+                   href="https://wa.me/201055264143"
+                   target="_blank"
+                   rel="noopener">
+
+                    <span class="whatsapp-icon">◉</span>
+
+                    <span>
+                        تواصل معنا عبر WhatsApp
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =================================================
+             SCENE INDICATOR
+        ================================================== -->
+
+        <div id="sceneIndicator" class="scene-indicator">
+            01 / 06
+        </div>
+
+
+        <!-- =================================================
+             CONTROLS
+        ================================================== -->
+
+        <div id="controls" class="controls">
+            
+
+            <button id="playPauseButton" class="control-button">
+                ❚❚
+            </button>
+
+            <button id="restartButton" class="control-button">
+                ↻
+            </button>
+
+            <div class="progress-container">
+
+                <div id="progressBar"
+                     class="progress-bar">
+                </div>
+
+            </div>
+
+            <button id="muteButton" class="control-button">
+                🔊
+            </button>
+
+            <span id="timeDisplay" class="time-display">
+                00:00
+            </span>
+
+        </div>
+
+
+        <!-- =================================================
+             REPLAY
+        ================================================== -->
+
+        <button id="replayButton"
+                class="replay-button hidden">
+
+            ↻ إعادة تشغيل الإعلان
+
+        </button>
+
+
+        <!-- =================================================
+             AUDIO
+        ================================================== -->
+
+        <audio id="backgroundMusic"
+               preload="auto"
+               loop>
+
+            <source src="assets/audio/music.mp3"
+                    type="audio/mpeg">
+
+        </audio>
+
+        <audio id="voiceOver"
+               preload="auto">
+
+            <source src="assets/audio/voiceover.mp3"
+                    type="audio/mpeg">
+
+        </audio>
+
+    </main>
+
+
+    <!-- Main JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>

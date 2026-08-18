@@ -1,0 +1,1128 @@
+/* =========================================================
+   GLOBAL SETTINGS
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #030504;
+    font-family: "Cairo", sans-serif;
+}
+
+body {
+    color: #ffffff;
+}
+
+button,
+a {
+    font-family: inherit;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+}
+
+
+/* =========================================================
+   LOADING SCREEN
+========================================================= */
+
+.loading-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background:
+        radial-gradient(
+            circle at center,
+            #172119 0%,
+            #080c09 45%,
+            #020302 100%
+        );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-direction: column;
+
+    transition:
+        opacity 0.8s ease,
+        visibility 0.8s ease;
+}
+
+.loading-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.loading-logo {
+    text-align: center;
+    animation: loadingPulse 2s infinite ease-in-out;
+}
+
+.sun-icon {
+    font-size: 55px;
+    color: #f8c84a;
+
+    text-shadow:
+        0 0 10px rgba(248, 200, 74, 0.8),
+        0 0 35px rgba(248, 200, 74, 0.4);
+}
+
+.loading-logo h1 {
+    font-size: 38px;
+    font-weight: 800;
+}
+
+.loading-logo span {
+    color: #d5c477;
+    font-size: 14px;
+}
+
+.loader-container {
+    width: 220px;
+    height: 3px;
+
+    margin-top: 35px;
+
+    background: rgba(255,255,255,0.12);
+
+    overflow: hidden;
+}
+
+.loader-bar {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #9e7422,
+        #ffd965,
+        #ffffff
+    );
+
+    box-shadow:
+        0 0 15px #f6c84c;
+
+    transition: width 0.2s linear;
+}
+
+#loadingText {
+    margin-top: 12px;
+
+    color: rgba(255,255,255,0.65);
+
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   START SCREEN
+========================================================= */
+
+.start-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 5000;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,0.2),
+            rgba(0,0,0,0.8)
+        ),
+        url("https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1080&q=85")
+        center / cover;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+.start-screen.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.start-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at center,
+            transparent 10%,
+            rgba(0,0,0,0.7) 85%
+        );
+}
+
+.start-content {
+    position: relative;
+    z-index: 2;
+
+    width: 90%;
+
+    text-align: center;
+}
+
+.brand-small {
+    color: #f4cd62;
+
+    font-size: 15px;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 30px;
+}
+
+.start-sun {
+    font-size: 65px;
+
+    color: #ffd35c;
+
+    text-shadow:
+        0 0 15px rgba(255,211,92,0.8),
+        0 0 45px rgba(255,211,92,0.4);
+
+    animation: sunGlow 2.5s infinite alternate;
+}
+
+.start-content h1 {
+    font-size: clamp(35px, 9vw, 65px);
+
+    font-weight: 800;
+
+    margin-top: 15px;
+}
+
+.start-content p {
+    color: #f1ce69;
+
+    font-size: 20px;
+
+    margin-top: 5px;
+}
+
+.start-button {
+    margin-top: 45px;
+
+    padding: 15px 30px;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #e3ad31,
+            #ffe083
+        );
+
+    color: #17130a;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    box-shadow:
+        0 0 25px rgba(246,194,69,0.35);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.start-button:hover {
+    transform: scale(1.05);
+
+    box-shadow:
+        0 0 35px rgba(246,194,69,0.6);
+}
+
+.start-button span {
+    margin-left: 7px;
+}
+
+.start-info {
+    display: flex;
+
+    justify-content: center;
+    gap: 9px;
+
+    margin-top: 20px;
+
+    font-size: 10px;
+
+    color: rgba(255,255,255,0.6);
+}
+
+
+/* =========================================================
+   AD CONTAINER
+========================================================= */
+
+.ad-container {
+    position: fixed;
+
+    width: 100vw;
+    height: 100vh;
+
+    inset: 0;
+
+    background: #020302;
+
+    overflow: hidden;
+}
+
+.ad-container.hidden {
+    display: none;
+}
+
+
+/* Desktop vertical phone */
+@media (min-width: 700px) {
+
+    body {
+        background:
+            radial-gradient(
+                circle,
+                #202820,
+                #020302 70%
+            );
+    }
+
+    .ad-container {
+        width: min(56.25vh, 100vw);
+        height: min(177.78vw, 100vh);
+
+        top: 50%;
+        left: 50%;
+
+        transform: translate(-50%, -50%);
+
+        box-shadow:
+            0 0 70px rgba(0,0,0,0.8);
+
+        border-radius: 4px;
+    }
+
+}
+
+
+/* =========================================================
+   BACKGROUND
+========================================================= */
+
+.scene-background {
+    position: absolute;
+
+    inset: 0;
+
+    overflow: hidden;
+}
+
+.scene-background img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    transform: scale(1.08);
+
+    filter:
+        saturate(1.05)
+        contrast(1.08)
+        brightness(0.78);
+
+    transition:
+        opacity 0.8s ease,
+        transform 7s cubic-bezier(.2,.7,.2,1),
+        filter 1s ease;
+}
+
+.scene-background img.scene-active {
+    transform: scale(1.18);
+}
+
+.image-overlay {
+    position: absolute;
+    inset: 0;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,0.22) 0%,
+            rgba(0,0,0,0.05) 35%,
+            rgba(0,0,0,0.4) 70%,
+            rgba(0,0,0,0.88) 100%
+        );
+}
+
+.cinematic-gradient {
+    position: absolute;
+    inset: 0;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            transparent 0%,
+            rgba(0,0,0,0.12) 50%,
+            rgba(0,0,0,0.5) 100%
+        );
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   LIGHT RAYS
+========================================================= */
+
+.light-rays {
+    position: absolute;
+
+    width: 200%;
+    height: 70%;
+
+    top: -20%;
+    left: -50%;
+
+    background:
+        conic-gradient(
+            from 90deg,
+            transparent,
+            rgba(255,220,120,0.08),
+            transparent,
+            rgba(255,220,120,0.05),
+            transparent
+        );
+
+    filter: blur(12px);
+
+    opacity: 0.6;
+
+    animation: rotateRays 20s linear infinite;
+}
+
+
+/* =========================================================
+   LIGHT SWEEP
+========================================================= */
+
+.light-sweep {
+    position: absolute;
+
+    top: -20%;
+    left: -70%;
+
+    width: 35%;
+    height: 150%;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,222,123,0.12),
+            transparent
+        );
+
+    transform: rotate(12deg);
+
+    pointer-events: none;
+
+    opacity: 0;
+}
+
+.light-sweep.active {
+    animation: lightSweep 1.2s ease-out;
+}
+
+
+/* =========================================================
+   BRAND LOGO
+========================================================= */
+
+.brand-logo {
+    position: absolute;
+
+    top: 25px;
+    right: 20px;
+
+    z-index: 20;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+
+    opacity: 0.9;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.logo-symbol {
+    color: #ffd25a;
+
+    font-size: 23px;
+
+    text-shadow:
+        0 0 12px rgba(255,210,90,0.6);
+}
+
+.logo-text {
+    display: flex;
+
+    flex-direction: column;
+
+    line-height: 1.1;
+}
+
+.logo-text strong {
+    font-size: 13px;
+}
+
+.logo-text span {
+    font-size: 8px;
+
+    color: #e0c879;
+}
+
+
+/* =========================================================
+   SCENE CONTENT
+========================================================= */
+
+.scene-content {
+    position: absolute;
+
+    z-index: 10;
+
+    left: 7%;
+    right: 7%;
+
+    bottom: 17%;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.6s ease;
+}
+
+.scene-content.animate {
+    animation: textReveal 0.9s ease forwards;
+}
+
+.scene-kicker {
+    display: inline-block;
+
+    color: #f4cc5d;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+    margin-bottom: 8px;
+
+    letter-spacing: 0.5px;
+}
+
+.scene-title {
+    font-size: clamp(28px, 8vw, 50px);
+
+    line-height: 1.35;
+
+    font-weight: 800;
+
+    text-shadow:
+        0 2px 10px rgba(0,0,0,0.8),
+        0 0 25px rgba(255,204,82,0.15);
+}
+
+.scene-subtitle {
+    font-size: clamp(14px, 4vw, 20px);
+
+    line-height: 1.8;
+
+    margin-top: 12px;
+
+    color: rgba(255,255,255,0.9);
+
+    text-shadow:
+        0 2px 8px rgba(0,0,0,0.9);
+}
+
+.scene-keywords {
+    display: flex;
+
+    justify-content: center;
+
+    flex-wrap: wrap;
+
+    gap: 7px;
+
+    margin-top: 18px;
+}
+
+.scene-keywords span {
+    padding: 5px 10px;
+
+    border: 1px solid rgba(244,204,93,0.6);
+
+    border-radius: 50px;
+
+    color: #f5d36f;
+
+    font-size: 10px;
+
+    background: rgba(0,0,0,0.25);
+
+    backdrop-filter: blur(5px);
+}
+
+
+/* =========================================================
+   FINAL CTA
+========================================================= */
+
+.final-cta {
+    position: absolute;
+
+    inset: 0;
+
+    z-index: 30;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: center;
+
+    text-align: center;
+
+    padding: 25px;
+
+    opacity: 0;
+
+    pointer-events: none;
+
+    transform: scale(1.03);
+
+    transition:
+        opacity 1s ease,
+        transform 1.3s ease;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(0,0,0,0.1),
+            rgba(0,0,0,0.6)
+        );
+}
+
+.final-cta.active {
+    opacity: 1;
+
+    transform: scale(1);
+
+    pointer-events: auto;
+}
+
+.final-logo {
+    margin-bottom: 25px;
+
+    animation: finalLogoGlow 3s infinite alternate;
+}
+
+.final-sun {
+    font-size: 58px;
+
+    color: #ffd15c;
+
+    text-shadow:
+        0 0 20px rgba(255,209,92,0.9),
+        0 0 60px rgba(255,209,92,0.4);
+}
+
+.final-logo h1 {
+    font-size: 42px;
+
+    font-weight: 800;
+}
+
+.final-logo p {
+    color: #e6c762;
+
+    font-size: 14px;
+}
+
+.final-slogan {
+    font-size: 18px;
+
+    line-height: 1.9;
+
+    font-weight: 600;
+
+    margin-bottom: 28px;
+
+    text-shadow:
+        0 3px 15px #000;
+}
+
+.contact-card {
+    width: 90%;
+
+    padding: 20px 15px;
+
+    border-radius: 20px;
+
+    background:
+        rgba(5,8,5,0.6);
+
+    border:
+        1px solid rgba(255,213,91,0.28);
+
+    backdrop-filter: blur(12px);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,0.35);
+}
+
+.contact-title {
+    color: #ffd35c;
+
+    font-size: 20px;
+
+    font-weight: 800;
+
+    margin-bottom: 8px;
+}
+
+.whatsapp-number {
+    font-size: 15px;
+
+    direction: ltr;
+
+    margin-bottom: 3px;
+}
+
+.location {
+    font-size: 12px;
+
+    color: rgba(255,255,255,0.7);
+
+    margin-bottom: 15px;
+}
+
+.whatsapp-button {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    width: 100%;
+
+    padding: 12px;
+
+    border-radius: 50px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #dcae39,
+            #ffe18a
+        );
+
+    color: #15130b;
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    text-decoration: none;
+
+    animation: whatsappPulse 2s infinite;
+
+    transition:
+        transform 0.3s ease;
+}
+
+.whatsapp-button:hover {
+    transform: scale(1.03);
+}
+
+.whatsapp-icon {
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   SCENE INDICATOR
+========================================================= */
+
+.scene-indicator {
+    position: absolute;
+
+    z-index: 40;
+
+    top: 25px;
+    left: 20px;
+
+    font-size: 9px;
+
+    color: rgba(255,255,255,0.65);
+
+    letter-spacing: 2px;
+}
+
+
+/* =========================================================
+   CONTROLS
+========================================================= */
+
+.controls {
+    position: absolute;
+
+    z-index: 100;
+
+    bottom: 15px;
+
+    left: 5%;
+    right: 5%;
+
+    height: 35px;
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding: 5px 8px;
+
+    border-radius: 50px;
+
+    background:
+        rgba(0,0,0,0.45);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.controls.hide {
+    opacity: 0;
+
+    transform: translateY(20px);
+
+    pointer-events: none;
+}
+
+.control-button {
+    width: 25px;
+    height: 25px;
+
+    border-radius: 50%;
+
+    color: white;
+
+    background: rgba(255,255,255,0.1);
+
+    font-size: 10px;
+}
+
+.progress-container {
+    position: relative;
+
+    flex: 1;
+
+    height: 3px;
+
+    background:
+        rgba(255,255,255,0.2);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            #d8a936,
+            #ffe080
+        );
+
+    box-shadow:
+        0 0 8px rgba(255,210,80,0.7);
+}
+
+.time-display {
+    font-size: 8px;
+
+    direction: ltr;
+
+    min-width: 35px;
+
+    color: rgba(255,255,255,0.7);
+}
+
+
+/* =========================================================
+   REPLAY BUTTON
+========================================================= */
+
+.replay-button {
+    position: absolute;
+
+    z-index: 200;
+
+    bottom: 65px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    padding: 11px 20px;
+
+    border-radius: 50px;
+
+    color: #17130a;
+
+    background:
+        linear-gradient(
+            135deg,
+            #d9aa38,
+            #ffe58b
+        );
+
+    font-size: 12px;
+
+    font-weight: 800;
+
+    box-shadow:
+        0 0 25px rgba(240,193,69,0.35);
+}
+
+.replay-button.hidden {
+    display: none;
+}
+
+
+/* =========================================================
+   CINEMATIC BARS
+========================================================= */
+
+.cinematic-top,
+.cinematic-bottom {
+    position: absolute;
+
+    z-index: 80;
+
+    left: 0;
+    right: 0;
+
+    height: 2.5%;
+
+    background: #000;
+
+    pointer-events: none;
+}
+
+.cinematic-top {
+    top: 0;
+}
+
+.cinematic-bottom {
+    bottom: 0;
+}
+
+
+/* =========================================================
+   ANIMATIONS
+========================================================= */
+
+@keyframes loadingPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.03);
+    }
+
+}
+
+@keyframes sunGlow {
+
+    from {
+        filter: brightness(0.9);
+    }
+
+    to {
+        filter: brightness(1.25);
+    }
+
+}
+
+@keyframes rotateRays {
+
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+
+}
+
+@keyframes lightSweep {
+
+    0% {
+        left: -70%;
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 1;
+    }
+
+    100% {
+        left: 150%;
+        opacity: 0;
+    }
+
+}
+
+@keyframes textReveal {
+
+    0% {
+        opacity: 0;
+        transform:
+            translateY(30px)
+            scale(0.96);
+        filter: blur(8px);
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translateY(0)
+            scale(1);
+        filter: blur(0);
+    }
+
+}
+
+@keyframes finalLogoGlow {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.03);
+    }
+
+}
+
+@keyframes whatsappPulse {
+
+    0% {
+        box-shadow:
+            0 0 0 0
+            rgba(255,210,80,0.25);
+    }
+
+    70% {
+        box-shadow:
+            0 0 0 10px
+            rgba(255,210,80,0);
+    }
+
+    100% {
+        box-shadow:
+            0 0 0 0
+            rgba(255,210,80,0);
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE OPTIMIZATION
+========================================================= */
+
+@media (max-width: 500px) {
+
+    .scene-title {
+        font-size: 31px;
+    }
+
+    .scene-subtitle {
+        font-size: 14px;
+    }
+
+    .final-logo h1 {
+        font-size: 37px;
+    }
+
+    .final-slogan {
+        font-size: 16px;
+    }
+
+    .contact-card {
+        padding: 17px 12px;
+    }
+
+}
+
+
+/* =========================================================
+   REDUCED MOTION
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
